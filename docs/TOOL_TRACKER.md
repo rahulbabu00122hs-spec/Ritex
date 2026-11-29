@@ -17,7 +17,14 @@ Last updated: 2026-11-29
 ## Batch ledger
 | Batch | Scope | Implemented | Working | Gate result |
 |---|---|---:|---:|---|
-| B00 | Initial app shell and 12 starter tools | 12 | 0 | Pending build/deployed smoke test |
+| B00 | Initial app shell and 12 starter tools | 12 | 0 | Pending functional and deployed smoke tests |
+| F01 | Technical SEO foundation and CI workflow | 0 tools | 0 | Files committed; automated run/build result pending |
+
+## Platform foundation completed
+- GitHub Actions workflow added for TypeScript checking and production build.
+- CI workflow adjusted to install dependencies without requiring a lockfile.
+- Next.js robots.txt and XML sitemap routes are present.
+- SEO release checklist added. Sitemap currently includes the homepage only because dedicated tool routes are not yet implemented.
 
 ## Per-tool record template
 For each tool, record:
