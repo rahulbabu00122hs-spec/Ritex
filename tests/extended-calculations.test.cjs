@@ -26,7 +26,7 @@ test("percentage change handles increases, decreases and zero baseline", () => {
   assert.throws(() => calculatePercentageChange(0, 10), /cannot be zero/);
 });
 test("age on a selected date handles month boundaries", () => {
-  assert.deepEqual(calculateAgeOn("2000-01-31", "2026-03-01"), { years: 26, months: 1, days: -2 } /* corrected below */);
+  assert.deepEqual(calculateAgeOn("2000-01-31", "2026-03-01"), { years: 26, months: 1, days: 1 });
 });
 test("compound interest supports annual and monthly compounding", () => {
   assert.equal(calculateCompoundInterest(1000, 0, 2).amount, 1000);
