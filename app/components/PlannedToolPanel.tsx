@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+// @ts-ignore - CommonJS utility module shared with the Node test suite.
+import extended from "../../lib/extended-calculations.cjs";
 
 type Props = { name: string };
 
@@ -16,6 +18,38 @@ function runTool(name: string, input: string, second: string) {
   const n = name.toLowerCase();
   const text = input;
   const lines = text.split(/\r?\n/);
+  if (/^age calculator$/.test(n.trim())) {
+    const target = second.trim() || new Date().toISOString().slice(0, 10);
+    const age = extended.calculateAgeOn(text.trim(), target);
+    return `${age.years} years, ${age.months} months, ${age.days} days`;
+  }
+  if (/date difference|business day/.test(n)) {
+    const [start, end] = lines.map(x => x.trim());
+    const diff = extended.dateDifference(start, end);
+    return `Calendar days: ${diff.days}\nWeeks: ${diff.weeks} weeks and ${diff.remainingDays} days\nBusiness days (Mon–Fri): ${diff.businessDays}`;
+  }
+  if (/percentage change/.test(n)) {
+    const [before, after] = numbers(text);
+    return `Percentage change: ${extended.calculatePercentageChange(before, after).toFixed(2)}%`;
+  }
+  if (/compound interest/.test(n)) {
+    const [principal, rate, years, frequency = 1] = numbers(text);
+    const result = extended.calculateCompoundInterest(principal, rate, years, frequency);
+    return `Maturity amount: ${result.amount.toFixed(2)}\nInterest earned: ${result.interest.toFixed(2)}`;
+  }
+  const unitGroups: Array<[RegExp, string]> = [
+    [/mass|weight converter/, "mass"], [/area converter/, "area"],
+    [/volume converter/, "volume"], [/time converter/, "time"],
+    [/speed converter/, "speed"], [/data (?:rate|transfer|unit) converter/, "data"]
+  ];
+  const unitMatch = unitGroups.find(([pattern]) => pattern.test(n));
+  if (unitMatch) {
+    const [value, from] = text.trim().split(/\s+/);
+    const to = second.trim();
+    if (!from || !to) throw new Error("Enter value and source unit in the first field (e.g. 5 kg), then target unit in Additional input.");
+    const converted = extended.convertUnit(value, unitMatch[1], from, to);
+    return `${value} ${from} = ${Number(converted.toPrecision(10))} ${to}`;
+  }
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   if (/word count|character count|line count|sentence length|reading time|typing speed|\bwpm\b|readability/.test(n)) {
     const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
@@ -104,7 +138,9 @@ export default function PlannedToolPanel({ name }: Props) {
     /bmi/.test(name.toLowerCase()) ? "Weight in kg, height in cm (e.g. 70, 175)" :
     /sales tax|vat|discount|tip|commission|markup/.test(name.toLowerCase()) ? "Amount, percentage (e.g. 1000, 18)" :
     /average|median|mode|standard deviation|percentage/.test(name.toLowerCase()) ? "Enter numbers separated by commas (e.g. 10, 20, 30)" :
-    /date difference|business day|work hour/.test(name.toLowerCase()) ? "Enter first date and second date on separate lines (YYYY-MM-DD)" :
+    /date difference|business day/.test(name.toLowerCase()) ? "Enter first date and second date on separate lines (YYYY-MM-DD)" :
+    /age calculator/.test(name.toLowerCase()) ? "Date of birth (YYYY-MM-DD); optional target date in Additional input." :
+    /mass|weight converter|area converter|volume converter|time converter|speed converter|data (?:rate|transfer|unit) converter/.test(name.toLowerCase()) ? "Value and source unit (e.g. 5 kg); target unit in Additional input (e.g. lb)." :
     /length|temperature/.test(name.toLowerCase()) ? "Enter a number. Optional unit in the second field." : "Enter or paste your text / data here.";
   return <div className="tool-panel">
     <label htmlFor="tool-input">Input</label>
