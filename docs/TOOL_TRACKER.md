@@ -7,8 +7,8 @@ Last updated: 2026-11-29
 |---|---:|
 | Planned | 988 catalog entries (not implemented yet) |
 | Building | 0 |
-| Implemented, unverified | 12 starter UI entries; 8 calculator/conversion core functions |
-| Testing | 8/8 core-logic test cases passed in a local Node.js test run; CI, TypeScript, production build and browser checks pending |
+| Implemented, unverified | 12 starter UI entries; 8 core functions; 7 extended calculator/conversion functions |
+| Testing | 8/8 core-logic tests passed in an earlier local run; 7 new extended-engine tests added but not yet executed; CI, TypeScript, production build and browser checks pending |
 | Working (verified) | 0 |
 | Blocked | 0 |
 
@@ -20,6 +20,7 @@ Last updated: 2026-11-29
 | B00 | Initial app shell and 12 starter tools | 12 UI entries | 0 | Functional and deployed smoke tests pending |\n| CAT01 | 1,000-entry categorized catalog | 988 catalog entries added across 20 categories; 12 starter entries retained | 0 newly verified | Catalog UI committed; build/deployment check pending |\n| R01 | Shared browser-side tool processor | Common processors connected for text, developer, security, math, finance, health, unit, SEO, color, date/time, education, business and shopping names | 0 | Code committed; automated/browser/deployment verification pending |
 | F01 | Technical SEO foundation and CI workflow | Platform foundation | 0 | Committed; deployment/CI checks pending |
 | C01 | Calculator/conversion core logic and automated test cases | 8 core functions; 8 test cases | 0 | 8/8 tests passed in local Node.js run; CI/typecheck/build/UI/deployment verification pending |
+| C02 | Extended unit conversions, date difference, age-on-date, percentage change and compound interest | 7 extended functions; 7 new tests; age/date/percentage/unit processors wired into UI | 0 | Tests added but not executed; CI/typecheck/build/browser/deployment verification pending |
 
 ## Platform foundation completed
 - GitHub Actions workflow added for unit tests, TypeScript checking and production build.
