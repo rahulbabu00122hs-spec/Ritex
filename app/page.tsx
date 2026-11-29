@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { toolCatalog } from "../lib/tool-catalog";
 import PlannedToolPanel from "./components/PlannedToolPanel";
+// @ts-ignore - CommonJS utility module shared with the Node test suite.
+import extended from "../lib/extended-calculations.cjs";
 
 type Tool = { name: string; category: string; description: string; slug: string; kind: string; status?: "planned" | "starter" };
 const tools: Tool[] = [
@@ -33,7 +35,7 @@ function ToolPanel({ tool }: { tool: Tool }) {
     const x = Number(a), y = Number(b), z = Number(c);
     let out = "";
     switch (tool.kind) {
-      case "age": { const d = new Date(a); if (isNaN(d.getTime())) { out = "Enter a valid birth date."; break; } let years = new Date().getFullYear() - d.getFullYear(); let months = new Date().getMonth() - d.getMonth(); let days = new Date().getDate() - d.getDate(); if (days < 0) months--; if (months < 0) { years--; months += 12; } out = `${years} years, ${(months + 12) % 12} months`; break; }
+      case "age": { try { const age = extended.calculateAgeOn(a, new Date().toISOString().slice(0, 10)); out = `${age.years} years, ${age.months} months, ${age.days} days`; } catch (error) { out = error instanceof Error ? error.message : "Enter a valid date of birth."; } break; }
       case "sip": { const n = y * 12, r = z / 1200; const fv = r === 0 ? x*n : x * ((Math.pow(1+r,n)-1)/r) * (1+r); out = `Estimated value: ₹${Math.round(fv).toLocaleString("en-IN")} · Invested: ₹${Math.round(x*n).toLocaleString("en-IN")}`; break; }
       case "emi": { const r = z / 1200, n = y * 12; const emi = r === 0 ? x/n : x*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1); out = `Monthly EMI: ₹${Math.round(emi).toLocaleString("en-IN")} · Total: ₹${Math.round(emi*n).toLocaleString("en-IN")}`; break; }
       case "percentage": out = `${(x*y/100).toFixed(2)} (${y}% of ${x})`; break;
