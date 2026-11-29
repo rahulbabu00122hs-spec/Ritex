@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { toolCatalog } from "../lib/tool-catalog";
 
-type Tool = { name: string; category: string; description: string; slug: string; kind: string };
+type Tool = { name: string; category: string; description: string; slug: string; kind: string; status?: "planned" | "starter" };
 const tools: Tool[] = [
   { name: "Age Calculator", category: "Calculators", description: "Calculate your exact age in years, months and days.", slug: "age-calculator", kind: "age" },
   { name: "SIP Calculator", category: "Finance", description: "Estimate returns on your monthly SIP investment.", slug: "sip-calculator", kind: "sip" },
@@ -17,6 +18,8 @@ const tools: Tool[] = [
   { name: "Data Storage Converter", category: "Converters", description: "Convert bytes, KB, MB and GB.", slug: "data-storage-converter", kind: "storage" },
   { name: "Discount Calculator", category: "Shopping", description: "Calculate sale price and savings after discount.", slug: "discount-calculator", kind: "discount" }
 ];
+const plannedTools: Tool[] = toolCatalog.map((tool) => ({ ...tool, kind: "planned", status: "planned" }));
+const allTools: Tool[] = [...tools.map((tool) => ({ ...tool, status: "starter" as const })), ...plannedTools];
 
 function ToolPanel({ tool }: { tool: Tool }) {
   const [a, setA] = useState("1000");
@@ -24,6 +27,7 @@ function ToolPanel({ tool }: { tool: Tool }) {
   const [c, setC] = useState("12");
   const [result, setResult] = useState("");
   const [txt, setTxt] = useState("");
+  if (tool.kind === "planned") return <div className="tool-panel"><p className="result">This tool is in the Ritex catalog and is planned for implementation. It is not available yet.</p></div>;
   const calculate = () => {
     const x = Number(a), y = Number(b), z = Number(c);
     let out = "";
@@ -58,15 +62,15 @@ function ToolPanel({ tool }: { tool: Tool }) {
 
 export default function Home() {
   const [query,setQuery]=useState(""); const [category,setCategory]=useState("All");
-  const categories=["All",...Array.from(new Set(tools.map(t=>t.category)))];
-  const filtered=useMemo(()=>tools.filter(t=>(category==="All"||t.category===category)&&(`${t.name} ${t.description}`.toLowerCase().includes(query.toLowerCase()))),[query,category]);
+  const categories=["All",...Array.from(new Set(allTools.map(t=>t.category)))];
+  const filtered=useMemo(()=>allTools.filter(t=>(category==="All"||t.category===category)&&(`${t.name} ${t.description}`.toLowerCase().includes(query.toLowerCase()))),[query,category]);
   const [selected,setSelected]=useState<Tool|null>(null);
   return <main><header className="topbar"><a className="logo" href="/">Ritex<span>.</span></a><span className="tagline">Free tools for everyday work</span></header>
     <section className="hero"><p className="eyebrow">SIMPLE · FAST · FREE</p><h1>Everything you need,<br/><span>all in one place.</span></h1><p>Helpful online calculators, converters and productivity tools — built to make everyday tasks easier.</p><div className="search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search  tools..." aria-label="Search tools"/></div></section>
-    <section className="catalog"><div className="section-head"><div><p className="eyebrow">TOOLBOX</p><h2>Explore tools</h2></div><span className="count">{filtered.length} tools</span></div>
+    <section className="catalog"><div className="section-head"><div><p className="eyebrow">TOOLBOX</p><h2>Explore tools</h2></div><span className="count">{filtered.length} of {allTools.length} tools</span></div>
       <div className="filters">{categories.map(cat=><button className={category===cat?"active":""} key={cat} onClick={()=>setCategory(cat)}>{cat}</button>)}</div>
       {selected&&<div className="workspace"><button className="back" onClick={()=>setSelected(null)}>← All tools</button><h2>{selected.name}</h2><p>{selected.description}</p><ToolPanel tool={selected}/></div>}
-      {!selected&&<div className="grid">{filtered.map(tool=><button className="tool-card" key={tool.slug} onClick={()=>setSelected(tool)}><span className="tool-category">{tool.category}</span><strong>{tool.name}</strong><span>{tool.description}</span><b>Open tool ↗</b></button>)}</div>}
+      {!selected&&<div className="grid">{filtered.map(tool=><button className="tool-card" key={tool.slug} onClick={()=>setSelected(tool)}><span className="tool-category">{tool.category} · {tool.status === "planned" ? "Planned" : "Starter"}</span><strong>{tool.name}</strong><span>{tool.description}</span><b>Open tool ↗</b></button>)}</div>}
       {filtered.length===0&&<p className="empty">No tools found. Try another search.</p>}
     </section><footer><a className="logo" href="/">Ritex<span>.</span></a><p>Useful tools. Less hassle.</p><small>© {new Date().getFullYear()} Ritex. All rights reserved.</small></footer></main>;
 }
