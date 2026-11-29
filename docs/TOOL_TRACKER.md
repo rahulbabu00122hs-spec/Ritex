@@ -8,18 +8,18 @@ Last updated: 2026-11-29
 | Planned | 988 catalog entries (not implemented yet) |
 | Building | 0 |
 | Implemented, unverified | 12 starter UI entries; 8 calculator/conversion core functions |
-| Testing | 8 automated test cases authored; CI execution pending |
+| Testing | 8/8 core-logic test cases passed in a local Node.js test run; CI, TypeScript, production build and browser checks pending |
 | Working (verified) | 0 |
 | Blocked | 0 |
 
-**Important:** The catalog contains exactly 1,000 entries across 20 categories: 12 existing starter entries and 988 catalog entries. A first reusable browser-side processor is now connected for common text, developer, security, math, finance, health, unit, SEO, color, date/time, education, business and shopping operations. These are implementation claims only; no end-user tool is certified Working until CI, browser behavior and deployment checks pass. Image/PDF processing and many specialist operations still need dedicated implementations.
+**Important:** The catalog contains exactly 1,000 entries across 20 categories: 12 existing starter entries and 988 catalog entries. A first reusable browser-side processor is now connected for common text, developer, security, math, finance, health, unit, SEO, color, date/time, education, business and shopping operations. These are implementation claims only; no end-user tool is certified Working until the full app build, browser behavior and deployment checks pass. A local run of the 8 core-logic tests passed; this does not certify the 1,000 catalog tools. Image/PDF processing and many specialist operations still need dedicated implementations.
 
 ## Batch ledger
 | Batch | Scope | Implemented | Working | Gate result |
 |---|---|---:|---:|---|
 | B00 | Initial app shell and 12 starter tools | 12 UI entries | 0 | Functional and deployed smoke tests pending |\n| CAT01 | 1,000-entry categorized catalog | 988 catalog entries added across 20 categories; 12 starter entries retained | 0 newly verified | Catalog UI committed; build/deployment check pending |\n| R01 | Shared browser-side tool processor | Common processors connected for text, developer, security, math, finance, health, unit, SEO, color, date/time, education, business and shopping names | 0 | Code committed; automated/browser/deployment verification pending |
 | F01 | Technical SEO foundation and CI workflow | Platform foundation | 0 | Committed; deployment/CI checks pending |
-| C01 | Calculator/conversion core logic and automated test cases | 8 core functions; 8 test cases | 0 | CI execution and UI integration pending |
+| C01 | Calculator/conversion core logic and automated test cases | 8 core functions; 8 test cases | 0 | 8/8 tests passed in local Node.js run; CI/typecheck/build/UI/deployment verification pending |
 
 ## Platform foundation completed
 - GitHub Actions workflow added for unit tests, TypeScript checking and production build.
