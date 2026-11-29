@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { toolCatalog } from "../lib/tool-catalog";
+import PlannedToolPanel from "./components/PlannedToolPanel";
 
 type Tool = { name: string; category: string; description: string; slug: string; kind: string; status?: "planned" | "starter" };
 const tools: Tool[] = [
@@ -27,7 +28,7 @@ function ToolPanel({ tool }: { tool: Tool }) {
   const [c, setC] = useState("12");
   const [result, setResult] = useState("");
   const [txt, setTxt] = useState("");
-  if (tool.kind === "planned") return <div className="tool-panel"><p className="result">This tool is in the Ritex catalog and is planned for implementation. It is not available yet.</p></div>;
+  if (tool.kind === "planned") return <PlannedToolPanel name={tool.name} />;
   const calculate = () => {
     const x = Number(a), y = Number(b), z = Number(c);
     let out = "";
